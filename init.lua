@@ -3,7 +3,7 @@ local term = require("term")
 local unicode = require("unicode")
 local gpu = nil
 if not component.isAvailable("gpu") then
-    return
+    return -- No gpu exists.
 else
     gpu = component.gpu
     fs = component.filesystem
@@ -12,17 +12,19 @@ else
     local repeats = 0
     repeat
         local frames = fs.list("home/frames")
+        table.sort(frames,function(a,b) return tonumber(a) < tonumber(b) end)
         gpu.set(1,2,string.format("Repetitions: %d",repeats))
-        for frame in frames do --haha fe:lines() 
-            gpu.set(1,1,string.format("Frame: %03d", tonumber(fileN)))
+
+        for _,frameName in ipairs(frames) do --haha fe:lines() 
+            gpu.set(1,1,string.format("Frame: %03d", tonumber(frameName))
             
-            local temp = io.open("./frames/"..fileN)
+            local temp = io.open("./frames/"..frameName)
             local lnLength = len(temp:read("l"))
             temp:close()
 
-            local initialX = (gpu.getResolution()-lnLength())/2
+            local initialX = (gpu.getResolution()-lnLength)/2
 
-            file = io.lines("./"..fileN)
+            file = io.lines("/home/frames/"..frameName)
             local lnCount = 0 
             
             for ln in file do
@@ -31,7 +33,7 @@ else
             end
             os.sleep(0.05)
         end
-        repeated = repeated+1
-    until repeated == 3
+        repeats = repeats+1
+    until repeat == 3
     term.setCursor(1,50)
 end
