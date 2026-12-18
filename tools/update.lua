@@ -1,0 +1,1 @@
+os.execute("wget -f https://raw.githubusercontent.com/nailuj9002/OC-Notifclient-gdi/refs/heads/main/init.lua")
