@@ -23,7 +23,9 @@ else
             temp:close()
 
             local initialX = (gpu.getResolution()-lnLength)/2
+            local initialX = (gpu.getResolution()-lnLength)/2
 
+            file = io.lines("/home/frames/"..frameName)
             file = io.lines("/home/frames/"..frameName)
             local lnCount = 0 
             
@@ -33,6 +35,8 @@ else
             end
             os.sleep(0.05)
         end
+        repeats = repeats+1
+    until repeat == 3
         repeats = repeats+1
     until repeat == 3
     term.setCursor(1,50)
