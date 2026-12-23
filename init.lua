@@ -8,11 +8,11 @@ if not component.isAvailable("gpu") then
 else
     gpu = component.gpu
     fs = component.filesystem
-    gpu.setBackground(0x781e96)
+    gpu.setBackground(0x0f0050)
     gpu.fill(1,1,160,50," ")
     local repeats = 1
     local totalMem = (computer.totalMemory()/1024)
-        frames = fs.list("home/frames")
+        frames = fs.list("/home/frames")
         table.sort(frames, function(a,b) return tonumber(a) < tonumber(b) end)
 
     avgMem = 0
